@@ -8,7 +8,7 @@ In the [order example](examples/orders/server.mjs), v2 stores `units` where v1 e
 
 ## Explore six recorded checks
 
-Open [demo-site/index.html](demo-site/index.html) in a browser after downloading the repository. Select **v1 writes** to see a passing read, then **v2 writes** to reproduce the failure in the replay. Switch to **Rollback** or **Worker** to compare the other cases. The replay uses [recorded CLI output](evidence/extended.cast) and needs no services.
+**[Try the interactive demo](https://chetanguptamrt.github.io/Overlap/)** or open [demo-site/index.html](demo-site/index.html) locally. Select **v1 writes** to see a passing read, then **v2 writes** to reproduce the failure in the replay. Switch to **Rollback** or **Worker** to compare the other cases. The replay uses [recorded CLI output](evidence/extended.cast) and needs no services.
 
 ![Overlap replay showing a successful v2 order write followed by an HTTP 500 on v1](docs/demo.png)
 

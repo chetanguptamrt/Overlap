@@ -117,3 +117,7 @@ Used the six results in [extended.cast](extended.cast) to prepare a static repla
 ## 2026-12-26 - GitHub Pages preparation
 
 Parsed the workflow with YAML, checked the main branch trigger, upload path and deployment dependency, compiled the inline script and compared the six step sequences with extended.cast. All checks passed. GitHub reported Pages disabled. Hosted deployment and public access remain unverified.
+
+## 2026-12-26 - GitHub Pages deployment
+
+The first request returned 404 while deployment was pending. After [upload and deployment](https://github.com/chetanguptamrt/Overlap/actions/runs/51830585731) succeeded, the [public URL](https://chetanguptamrt.github.io/Overlap/) returned HTTP 200 without authentication. Its HTML matched the locally tested replay at 13ddf1e after normalizing line endings and the byte order mark.

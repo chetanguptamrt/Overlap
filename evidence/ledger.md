@@ -46,3 +46,4 @@
 | 2026-12-25 | Document | Prepare challenge evidence. | gpt-6.3-astra | low | PDF skill and local session records | Verified 41 pages, 37 turn headings and a file size below 10 MB. Kept the conversation PDF local. Submission pending. | [Submission draft](submission.md) |
 | 2026-12-26 | Document | Add an interactive replay and README diagram. | Codex | TODO | Local edits and headless Chrome | Verified all six recorded cases at two widths. Hosting pending. | [Testing log](testing.md) |
 | 2026-12-26 | Automate | Prepare GitHub Pages for the standalone demo. | Codex | TODO | YAML and Node.js checks | Local workflow and replay checks passed. Pages activation and commit approval pending. | [Testing log](testing.md) |
+| 2026-12-26 | Ship | Publish the interactive replay. | Codex | TODO | GitHub Pages and Actions | Deployment succeeded. Public HTML matched the tested replay. | [Demo](https://chetanguptamrt.github.io/Overlap/) |

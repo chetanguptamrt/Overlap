@@ -273,5 +273,5 @@ See the [verification log](evidence/testing.md) for these checks.
 - [x] Prepare the form details and a local evidence PDF for the GeeksforGeeks submission form.
 - [x] Verify six recorded cases in a local interactive demo at mobile and desktop widths.
 - [x] Prepare a GitHub Pages workflow that uploads only the demo HTML.
-- [ ] Publish the demo and verify its public README link after commit approval.
+- [x] Publish the [interactive demo](https://chetanguptamrt.github.io/Overlap/) and verify its public URL.
 - [ ] Obtain permission to submit and verify the submission receipt.

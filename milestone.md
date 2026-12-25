@@ -261,7 +261,8 @@ See the [verification log](evidence/testing.md) for these checks.
 
 - [x] Prepare a local npm archive and draft release notes.
 - [x] Confirm npm organization ownership and [verify the scoped preview](evidence/testing.md). Registry publication remains untested.
-- [ ] Publish only after the owner lifts the branch-only hold.
+- [x] Obtain owner approval for merging and publishing v0.1.0.
+- [ ] Verify the npm package and GitHub release.
 
 ## Milestone 19 - Challenge demonstration
 

@@ -40,3 +40,4 @@
 | 2026-12-25 | Test | Exercise worker directions and rollback. | GPT-6.3 Astra | TODO | Docker Compose and Vitest | Five external tests passed. | [Log](testing.md) |
 | 2026-12-25 | Document | Prepare challenge materials. | GPT-6.3 Astra | TODO | CLI recording and local video rendering | Captured six outcomes and prepared submission copy. Publication deferred. | [Recording](extended.cast) |
 | 2026-12-25 | Test | Prepare scoped npm preview. | Codex | TODO | npm audit, pack and isolated install | Verified ownership and both startup checks. Publication held. | [Testing log](testing.md) |
+| 2026-12-25 | Release | Prepare v0.1.0 with owner approval. | Codex | TODO | npm and GitHub Actions | Updated version, installation and tag release job. Verification pending. | [Release notes](../docs/release-notes.md) |

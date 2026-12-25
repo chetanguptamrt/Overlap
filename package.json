@@ -9,7 +9,7 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "version": "0.1.0-pre.0",
+  "version": "0.1.0",
   "license": "MIT",
   "bin": {
     "overlap": "dist/src/cli.js"
@@ -21,7 +21,6 @@
     "examples"
   ],
   "author": "Chetan Gupta",
-  "private": true,
   "type": "module",
   "engines": {
     "node": "24.x"

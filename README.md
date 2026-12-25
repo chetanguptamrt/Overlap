@@ -15,10 +15,10 @@ Open the loopback URL printed after setup. With no local configuration, the dash
 
 ## Check your own Node.js API
 
-The preview of `@chetanguptamrt/overlap` is available from source. It has not been published to npm. With Node.js 24, run `npm ci` and `npm pack` in the Overlap checkout. In your application's root directory, replace the example path with the archive path and run the following commands.
+With Node.js 24, install Overlap in your application root and generate a starter configuration. To install from source, run `npm ci` and `npm pack` in the Overlap checkout and use the resulting archive path in place of the package name below.
 
 ```sh
-npm install -D /path/to/chetanguptamrt-overlap-0.1.0-pre.0.tgz
+npm install -D @chetanguptamrt/overlap@0.1.0
 npx overlap init
 ```
 

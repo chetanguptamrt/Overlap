@@ -1,6 +1,6 @@
-# Overlap preview · Draft release notes
+# Overlap v0.1.0
 
-This preview includes YAML-defined HTTP scenarios, Git revision snapshots, an order API example, a loopback dashboard and an installable npm archive. The [CLI](../README.md) also exercises an Express field rename, a rollback that preserves new writes and shared BullMQ jobs.
+This release includes YAML-defined HTTP scenarios, Git revision snapshots, an order API example, a loopback dashboard and an installable npm archive. The [CLI](https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/README.md) also exercises an Express field rename, a rollback that preserves new writes and shared BullMQ jobs.
 
 ## Requirements
 
@@ -8,4 +8,4 @@ Use Node.js 24 and npm. MongoDB checks can use a local MongoDB executable or Doc
 
 ## Verification and limitations
 
-The [test log](../evidence/testing.md) records verification. The [expanded demo](../evidence/extended.cast) covers external order reads, process rollback and Redis worker effects. Use `overlap init` to generate a readiness scenario. External applications must run as trusted Node HTTP processes and honor the injected environment. Redis assertions check string values. This preview uses the [MIT License](../LICENSE). Publication is on hold.
+The [test log](https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/evidence/testing.md) records verification. The [expanded demo](https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/evidence/extended.cast) covers external order reads, process rollback and Redis worker effects. Use `overlap init` to generate a readiness scenario. External applications must run as trusted Node HTTP processes and honor the injected environment. Redis assertions check string values. This release uses the [MIT License](https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/LICENSE).

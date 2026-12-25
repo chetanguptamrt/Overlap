@@ -39,3 +39,4 @@
 | 2026-12-25 | Build | Extend external scenarios and dashboard. | GPT-6.3 Astra | TODO | Workspace edits and Vitest | Added rollback, Redis checks, verdict filtering and step-specific detail. | [Tests](../tests/external.test.ts) |
 | 2026-12-25 | Test | Exercise worker directions and rollback. | GPT-6.3 Astra | TODO | Docker Compose and Vitest | Five external tests passed. | [Log](testing.md) |
 | 2026-12-25 | Document | Prepare challenge materials. | GPT-6.3 Astra | TODO | CLI recording and local video rendering | Captured six outcomes and prepared submission copy. Publication deferred. | [Recording](extended.cast) |
+| 2026-12-25 | Test | Prepare scoped npm preview. | Codex | TODO | npm audit, pack and isolated install | Verified ownership and both startup checks. Publication held. | [Testing log](testing.md) |

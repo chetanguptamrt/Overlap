@@ -1,5 +1,14 @@
 {
-  "name": "overlap",
+  "name": "@chetanguptamrt/overlap",
+  "description": "Test rolling deployments and rollbacks across two Node.js API versions sharing disposable MongoDB and Redis services.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chetanguptamrt/Overlap.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "version": "0.1.0-pre.0",
   "license": "MIT",
   "bin": {

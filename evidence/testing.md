@@ -98,3 +98,11 @@ Ran `npm pack` and installed the local archive with MongoDB driver 7 into an ind
 The initial Docker authorization review hit a usage limit. On retry after the reset, npm run test:docker -- tests/external.test.ts passed all five external checks with MongoDB and Redis. The native suite passed 22 with six Docker-only cases skipped. Type checking passed.
 
 The first recording attempt stopped with newProcessExited. The cause was undetermined. Added a small allowlist of startup error categories and selected listener ports below the usual ephemeral range. On retry, every suite in the [recording](extended.cast) produced one compatible and one incompatible result, with exit 1. An isolated Node DOM stub exercised scenario selection by verdict, an empty result, rollback readiness and Redis mismatch text. The rendered local MP4 decoded to 418 frames at 10 fps.
+
+## 2026-12-25 - Scoped npm preview
+
+The registry identified the signed-in account as an owner of the chetanguptamrt organization. The scoped package lookup returned 404. This does not reserve the name or prove publication rights. The package remains private.
+
+Type checking and npm audit passed with zero reported vulnerabilities. A targeted tracked-file scan found no matching credentials. The first pack attempt hit a cache permission error. With cache access, npm pack built @chetanguptamrt/overlap@0.1.0-pre.0. The 22 files included the CLI, dashboard, examples, Compose file, README and license.
+
+A fresh temporary Node 24 project installed the archive and reported zero known vulnerabilities. npm warned about deprecated node-abort-controller and blocked the msgpackr-extract install script. Offline npx overlap init detected server.js and offline npx overlap test passed both GET /health assertions. This used the same source twice and did not exercise worker behavior or distinct revisions.

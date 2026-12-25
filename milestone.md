@@ -260,7 +260,7 @@ See the [verification log](evidence/testing.md) for these checks.
 **Status** - In Progress
 
 - [x] Prepare a local npm archive and draft release notes.
-- [ ] Confirm an available npm scope and authorized registry access.
+- [x] Confirm npm organization ownership and [verify the scoped preview](evidence/testing.md). Registry publication remains untested.
 - [ ] Publish only after the owner lifts the branch-only hold.
 
 ## Milestone 19 - Challenge demonstration

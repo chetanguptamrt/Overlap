@@ -23,7 +23,7 @@ Use typed step functions and a setup adapter so scenarios can carry IDs across r
 ## Milestones 3 through 7
 
 - MongoDB 8.0 in Compose and native MongoDB exercise both directions. The compatible v2 dual-writes both names and falls back to the legacy field. The breaking fixture writes and requires its own field only.
-- Use BullMQ 5.81.6 with Redis 7.4 for both application versions. Vary the greeting payload contract while holding queue dependencies constant. A dual-field payload supports either worker. The single-field case demonstrates rejection. One worker consumes a single-attempt job and the observer checks its terminal state and Redis greeting entries within ten seconds.
+- Use BullMQ 6.9.2 with Redis 7.4 for both application versions. Vary the greeting payload contract while holding queue dependencies constant. A dual-field payload supports either worker. The single-field case demonstrates rejection. One worker consumes a single-attempt job and the observer checks its terminal state and Redis greeting entries within ten seconds.
 - Rollback restarts the Express listeners while retaining the database. Check persistence, old-version read and write access, and the v2 record in that order.
 - Use Node.js 24's TypeScript support for the [CLI](../src/cli.ts). Exit codes distinguish success, mismatch and execution error. The workflow consumes the same JSON contract as local runs.
 
@@ -32,3 +32,7 @@ Use typed step functions and a setup adapter so scenarios can carry IDs across r
 The project owner selected the [MIT License](../LICENSE). The release channel remains open.
 
 Qdrant and embedding compatibility are possible future extensions.
+
+## External integrations and packaging
+
+Use schema-validated YAML and one directly runnable Node entry point. Trusted revisions share a temporary database and run with a small environment. Git snapshots use isolated indexes, so comparing commits preserves uncommitted work. The local UI and CLI share the HTTP runner. Build JavaScript for installation since the source checkout uses Node's TypeScript support. Keep distribution local during the release hold.

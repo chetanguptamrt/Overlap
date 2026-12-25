@@ -8,8 +8,13 @@ import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
+import { fileURLToPath } from 'node:url'
+import { existsSync } from 'node:fs'
 
-async function availablePort() {
+const sourceRoot = fileURLToPath(new URL('../', import.meta.url))
+export const packageRoot = existsSync(join(sourceRoot, 'compose.yaml')) ? sourceRoot : join(sourceRoot, '..')
+
+export async function availablePort() {
   await using probe = createServer()
   probe.listen(0, '127.0.0.1')
   await once(probe, 'listening')
@@ -88,9 +93,10 @@ export async function startService(cleanup: AsyncDisposableStack, service: 'mong
   })
   if (engine.stdout.trim() !== 'linux') throw new Error('The MongoDB fixture requires Linux containers')
   const project = `overlap-${randomUUID()}`
+  const cwd = packageRoot
   async function compose(...args: string[]) {
     const { stdout } = await execute(command, [...prefix, 'compose', '-f', 'compose.yaml', '-p', project, ...args], {
-      encoding: 'utf8', timeout: 240000,
+      encoding: 'utf8', timeout: 240000, cwd,
     })
     return stdout.trim()
   }

@@ -26,3 +26,7 @@
 | Dual-write fixture passes | [Exit 0](https://github.com/chetanguptamrt/Overlap/actions/runs/51804853008) | [Success artifact](https://github.com/chetanguptamrt/Overlap/actions/runs/51804853008/artifacts/17854664848) |
 
 GitHub requires sign-in for artifact downloads and retains them for a limited time. See the [test log](testing.md) and [draft release notes](../docs/release-notes.md).
+
+## Expanded local walkthrough
+
+Run `npm run ui` in the project root. Open the printed address, select both order directions and compare the HTTP 200 and 500 reads. Rerun and export JSON. Show the [scenario](../examples/orders/overlap.config.yml) and the [Git comparison test](../tests/external.test.ts). The earlier terminal recording covers only the original built-in scenarios.

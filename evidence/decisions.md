@@ -29,3 +29,7 @@ Use dual writes and fallback reads as the working field migration. Use BullMQ 5 
 ## Licensing
 
 The project owner selected the [MIT License](../LICENSE) on 2026-12-25. The copyright notice uses the name on the repository's initial commit.
+
+## 2026-12-25 - Release hold
+
+Prioritize trusted Node applications, local Git comparisons and a local dashboard. Deliver the CLI as an npm archive for local installation. Public release is deferred.

@@ -15,7 +15,7 @@ export async function runJobs(producer: Version, compatible: boolean, disconnect
     cleanup.defer(() => queue.close())
     let unhealthy = false
     queue.on('error', () => { unhealthy = true })
-    const redis = await queue.client
+    const redis = await queue.backend.client
     const job = await queue.add('greet', payload, { attempts: 1 })
     const worker = new Worker<Record<string, unknown>>('greet', async task => {
       const name = task.data[field[consumer]]

@@ -1,0 +1,27 @@
+entry: server.mjs
+health: /health
+scenarios:
+  - name: New reader opens a legacy order
+    steps:
+      - version: old
+        method: POST
+        path: /orders
+        body: { item: notebook, quantity: 2 }
+        save: order
+        expect: { status: 201 }
+      - version: new
+        method: GET
+        path: /orders/${order.id}
+        expect: { status: 200, body: { quantity: 2 } }
+  - name: Legacy reader opens a new order
+    steps:
+      - version: new
+        method: POST
+        path: /orders
+        body: { item: notebook, quantity: 2 }
+        save: order
+        expect: { status: 201 }
+      - version: old
+        method: GET
+        path: /orders/${order.id}
+        expect: { status: 200, body: { quantity: 2 } }

@@ -69,3 +69,14 @@ Windows PowerShell, Node.js 24, Vitest 4.1.12, native MongoDB 8.3 and WSL Docker
 ## 2026-12-25 - GitHub Actions on overlap-mvp
 
 Both Ubuntu runs passed npm ci, type checking and the Docker suite. The initial verification commit selected the breaking fixture on push. GitHub recorded exit 1 at the compatibility step and uploaded a 406-byte artifact. The next commit restored the normal push configuration. Its compatible fixture passed and uploaded a 378-byte artifact. Verified the job steps, failure annotation and artifact metadata through GitHub's API. The [demo](demo.md) links both runs and reports. The final workflow uses the manual breaking input to repeat the negative check.
+
+## 2026-12-25 - External projects, dashboard and npm packaging
+
+- Windows, Node 24. Type checking passed. Native Vitest passed 19 with 5 Redis checks skipped. Docker Vitest passed all 24. External cases cover disposable MongoDB across two Node processes, two real Git commits, a changed response field despite HTTP 200, working-copy preservation and invalid YAML structure.
+- Chrome showed the failing order read (500), and selecting the passing scenario showed 200. The first browser rerun reported a startup error for the second scenario. A retry passed. The exact cause was undetermined. Increased the external readiness allowance from 15 to 30 seconds and added process-specific startup categories.
+- Started the compiled UI. GET /report and two consecutive same-origin POST /run requests each returned one compatible and one incompatible order scenario.
+- Ran npm pack and installed the resulting archive in a separate temporary directory. The installed overlap executable ran the packaged order YAML and returned exit 1 with the expected two JSON verdicts. Registry publication and hosted checks of this revision remain pending.
+
+## 2026-12-25 - Action runtime migration
+
+Checked the three official v6 action manifests for node24. Parsed the workflow with Node and yaml and asserted the three action tags, Node 24 setup, always() upload and compatibility.json path. The assertions and git diff --check passed. Hosted verification is pending.

@@ -172,3 +172,57 @@ Milestones 0 through 7 are complete. Release publication remains open. Check off
 **Acceptance criteria** — A fresh checkout can run the documented examples. The release includes the selected license. The demo shows observed outcomes and links to the corresponding results.
 
 **Test requirements** — Run the documented commands from a clean checkout and record local and CI results. Verify both representative pass and fail scenarios and the links in the release and evidence pack.
+
+## Milestone 9 - User-defined scenarios
+
+**Status** - Completed
+
+**Goal** - Let developers describe HTTP checks using validated YAML.
+
+- [x] Validate ordered steps and response references.
+- [x] Compare statuses and selected JSON fields while excluding response values from reports.
+
+**Acceptance and tests** - The order example saves an ID and checks it on the other version. An empty suite is rejected.
+
+## Milestone 10 - External Node.js applications
+
+**Status** - Completed
+
+**Goal** - Run two trusted local Git revisions against a shared temporary MongoDB.
+
+- [x] Resolve revisions, isolate checkouts, start processes, wait for readiness and tear down.
+- [x] Verify two real commits with different HTTP 200 response bodies and preserved working files.
+
+**Acceptance and tests** - [External integration tests](tests/external.test.ts) pass with native and Compose MongoDB.
+
+## Milestone 11 - Order API example
+
+**Status** - Completed
+
+- [x] Provide an executable [order scenario](examples/orders/overlap.config.yml).
+- [x] Verify a successful new reader and a broken legacy reader against real writes.
+
+## Milestone 12 - Local dashboard
+
+**Status** - Completed
+
+- [x] Present versioned step results, a rerun action and downloadable JSON.
+- [x] Verify both scenario views and successive localhost reruns.
+
+## Milestone 13 - Installable CLI
+
+**Status** - Completed
+
+- [x] Compile an npm executable, package its runtime assets and verify installation in a separate directory.
+
+## Milestone 14 - Final release and challenge demonstration
+
+**Status** - In Progress
+
+- [x] Verify the local order example and built dashboard.
+- [ ] Record the final expanded walkthrough and verify the updated hosted workflow.
+- [ ] Complete publication from Milestone 8 once the release hold is lifted.
+
+See the [verification log](evidence/testing.md) for these checks.
+
+- [ ] Confirm the updated v6 actions run without the Node 20 warning in the next hosted workflow.

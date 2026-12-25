@@ -1,10 +1,13 @@
+#!/usr/bin/env node
 import { parseArgs } from 'node:util'
+import { runConfig } from './external.ts'
+import { dashboard } from './dashboard.ts'
 import { customerScenario } from './customer-scenario.ts'
 import { provision } from './environment.ts'
 import { runJobs } from './jobs.ts'
 import { runScenario, type RunResult } from './runner.ts'
 
-const usage = 'node src/cli.ts <mongo|jobs|rollback> [--compatible] [--reverse] [--docker] [--json]'
+const usage = 'overlap <test|ui|mongo|jobs|rollback> [--config file] [--compatible] [--reverse] [--docker] [--json]'
 const codes = { compatible: 0, incompatible: 1, 'execution-error': 2 }
 
 function report(scenario: string, result: RunResult, json: boolean) {
@@ -29,6 +32,7 @@ async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
     options: {
+      config: { type: 'string' },
       compatible: { type: 'boolean', default: false },
       reverse: { type: 'boolean' },
       docker: { type: 'boolean', default: false },
@@ -38,6 +42,32 @@ async function main() {
   })
   if (values.help) return console.log(usage)
   const [kind] = positionals
+  if ((values.config && kind !== 'test' && kind !== 'ui') ||
+      ((kind === 'test' || kind === 'ui') && (values.reverse || values.compatible))) {
+    throw new Error('Unsupported option')
+  }
+  if (kind === 'ui' && positionals.length === 1) {
+    try {
+      await dashboard(values.config, values.docker)
+    } catch {
+      console.error('Dashboard startup failed. Check the configuration, entry point and Git revisions.')
+      process.exitCode = 2
+    }
+    return
+  }
+  if (positionals.length === 1 && kind === 'test') {
+    try {
+      const run = await runConfig(values.config ?? 'overlap.config.yml', values.docker)
+      if (values.json) console.log(JSON.stringify(run))
+      else for (const result of run.reports) report(result.scenario, result, false)
+      process.exitCode = Math.max(...run.reports.map(result => codes[result.verdict]))
+    } catch {
+      report('configuration', {
+        verdict: 'execution-error', steps: [], errors: [{ phase: 'startup', kind: 'CheckConfigOrGitRevision' }],
+      }, values.json)
+    }
+    return
+  }
   if (positionals.length !== 1 || !kind || !['mongo', 'jobs', 'rollback'].includes(kind)
       || (kind === 'rollback' && values.reverse)) {
     throw new Error('Invalid arguments')

@@ -1,6 +1,46 @@
 # Overlap
 
-Overlap is a deployment compatibility testing tool being built for the GeeksforGeeks × OpenAI Build with Codex challenge. It runs bundled Express and BullMQ fixtures against disposable databases. Testing an external application currently requires writing a TypeScript adapter.
+Overlap checks whether two application versions can safely share data during deployment. Run an HTTP scenario against two Git revisions of a Node.js API, inspect the results in a local dashboard, or use an exit code in CI. Built for the GeeksforGeeks × OpenAI Build with Codex challenge.
+
+## Try the dashboard
+
+With Node.js 24, npm and MongoDB Server installed, run these commands from the repository root.
+
+```sh
+npm ci
+npm run ui
+```
+
+Open the loopback URL printed after setup. With no local configuration, the dashboard runs the [order API example](examples/orders/overlap.config.yml). A new reader can open a legacy order. An old reader fails when a new order stores `units` in place of `quantity`. Select a scenario to inspect each request, choose **Run again** to repeat both checks, or export the current report as JSON. Stop the server with Ctrl+C between runs. To use Docker for MongoDB, run `npm run ui -- --docker`.
+
+## Check your own Node.js API
+
+From Overlap's root, run `npm pack`. Install the resulting file in your application with `npm install -D /path/to/overlap-0.1.0-pre.0.tgz`. Save the following as `overlap.config.yml` at the application repository root. Adapt the entry point, revisions and routes to your API.
+
+```yaml
+entry: server.mjs
+versions: { old: main, new: HEAD }
+health: /health
+scenarios:
+  - name: Old reader opens a new order
+    steps:
+      - version: new
+        method: POST
+        path: /orders
+        body: { item: notebook, quantity: 2 }
+        save: order
+        expect: { status: 201 }
+      - version: old
+        method: GET
+        path: /orders/${order.id}
+        expect: { status: 200, body: { quantity: 2 } }
+```
+
+Run `npx overlap test`, `npx overlap test --json` or `npx overlap ui`. Pass `--config path/to/file.yml` for an alternate file. The CLI returns the highest exit code across scenarios. The JSON contains resolved revisions and an array of reports. Paths use the template from the configuration. Mismatch details identify field names and status codes.
+
+- Supply trusted local Git refs. Each snapshot uses a separate temporary checkout. Overlap runs `npm ci --ignore-scripts` when a lockfile exists. Use a directly runnable Node entry point with no build step. Without `versions`, both processes run in the configuration directory and can branch on `OVERLAP_VERSION` (`old` or `new`).
+- Both processes must listen on the supplied `HOST` and `PORT`, use the temporary `MONGODB_URI`, and return a successful readiness response within 30 seconds. Use foreground processes and synthetic data. Application code runs locally with your account's filesystem permissions. Use only revisions configured for isolated testing.
+- Each scenario starts fresh processes and MongoDB. Steps accept GET, POST, PUT, PATCH or DELETE and an optional JSON body for requests other than GET. A saved JSON object's top-level string or number can be referenced in a later path. Expected body fields are compared exactly, ignoring other top-level fields. Keep credentials out of scenario names, paths and payloads.
 
 ## The problem
 

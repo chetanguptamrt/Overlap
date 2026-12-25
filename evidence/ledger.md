@@ -30,3 +30,7 @@
 | 2026-12-25 | Document | M8 - Record CLI demonstration | GPT-6.3 Astra | TODO | PowerShell and Python | Captured four local CLI runs. | [Evidence](demo.cast) |
 | 2026-12-25 | Ship | Apply MIT and push the project branch. | GPT-6.3 Astra | TODO | Git and PowerShell | Published overlap-mvp with the owner's chosen license. | [License](../LICENSE) |
 | 2026-12-25 | Automate | Verify both hosted CI outcomes. | GPT-6.3 Astra | TODO | GitHub Actions and REST API | Observed the expected failure and success and confirmed both artifact uploads. | [Runs and artifacts](demo.md) |
+| 2026-12-25 | Build | Add configurable HTTP and Git comparison support. | GPT-6.3 Astra | TODO | Workspace editing | Added YAML validation, ephemeral Node adapters and order scenarios. | [Adapter](../src/external.ts) |
+| 2026-12-25 | Build | Create a local dashboard and installable CLI. | GPT-6.3 Astra | TODO | Workspace editing and npm | Added scenario navigation, reruns, JSON export and a local npm archive. | [UI](../ui/index.html) |
+| 2026-12-25 | Test | Verify integrations and dashboard. | GPT-6.3 Astra | TODO | Vitest, Chrome and PowerShell | All 24 Docker tests passed. Rechecked reruns after a startup error. | [Verification](testing.md) |
+| 2026-12-25 | Automate | Address the Node 20 action warning. | GPT-6.3 Astra | TODO | Manifest review and YAML checks | Updated all three actions to v6 locally. Hosted verification pending. | [Workflow](../.github/workflows/compatibility.yml) |

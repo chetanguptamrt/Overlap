@@ -15,7 +15,14 @@
 - [x] Check the captured output for sensitive data.
 - [x] Rehearse startup and verify cleanup.
 - [x] Record and review the local CLI walkthrough.
-- [ ] Link a hosted CI run and downloadable pass and failure artifacts.
+- [x] Link hosted CI runs and downloadable pass and failure artifacts.
 - [ ] Add the final release link after publication.
 
-See the [test log](testing.md) and [draft release notes](../docs/release-notes.md).
+## Hosted demonstration
+
+| Scenario | Run | Report |
+| --- | --- | --- |
+| Old reader rejects the v2 write | [Exit 1](https://github.com/chetanguptamrt/Overlap/actions/runs/51804743274) | [Failure artifact](https://github.com/chetanguptamrt/Overlap/actions/runs/51804743274/artifacts/17855329122) |
+| Dual-write fixture passes | [Exit 0](https://github.com/chetanguptamrt/Overlap/actions/runs/51804853008) | [Success artifact](https://github.com/chetanguptamrt/Overlap/actions/runs/51804853008/artifacts/17854664848) |
+
+GitHub requires sign-in for artifact downloads and retains them for a limited time. See the [test log](testing.md) and [draft release notes](../docs/release-notes.md).

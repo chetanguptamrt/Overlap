@@ -65,3 +65,7 @@ Windows PowerShell, Node.js 24, Vitest 4.1.12, native MongoDB 8.3 and WSL Docker
 - M7: Locally ran `node src/cli.ts mongo --docker --json --compatible` (0) and `node src/cli.ts mongo --docker --json` (1). Hosted workflow and artifact upload await a GitHub run.
 - M8: Exported a clean working snapshot using a separate temporary Git index and checkout-index. Ran `npm.cmd ci --no-audit --no-fund`, `npm.cmd run typecheck`, `npm.cmd test` (17 passed, five Docker-only tests skipped), and `npm.cmd run test:docker` (22 passed). npm warned about deprecated transitive packages and a blocked optional msgpackr-extract install script. Both suites ran successfully with the default install policy.
 - Recorded four clean-checkout CLI runs in [demo.cast](demo.cast). After the demo, Docker listed no containers or volumes and only its default networks. No native fixture directory remained.
+
+## 2026-12-25 - GitHub Actions on overlap-mvp
+
+Both Ubuntu runs passed npm ci, type checking and the Docker suite. The initial verification commit selected the breaking fixture on push. GitHub recorded exit 1 at the compatibility step and uploaded a 406-byte artifact. The next commit restored the normal push configuration. Its compatible fixture passed and uploaded a 378-byte artifact. Verified the job steps, failure annotation and artifact metadata through GitHub's API. The [demo](demo.md) links both runs and reports. The final workflow uses the manual breaking input to repeat the negative check.

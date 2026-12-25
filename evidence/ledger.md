@@ -28,3 +28,5 @@
 | 2026-12-25 | Automate | M7 - Add workflow | GPT-6.3 Astra | TODO | Workspace editing | Local gate exercised. GitHub run pending. | [Evidence](../.github/workflows/compatibility.yml) |
 | 2026-12-25 | Test | M8 - Rehearse clean checkout | GPT-6.3 Astra | TODO | PowerShell and Vitest | 22 Docker tests passed. | [Evidence](testing.md) |
 | 2026-12-25 | Document | M8 - Record CLI demonstration | GPT-6.3 Astra | TODO | PowerShell and Python | Captured four local CLI runs. | [Evidence](demo.cast) |
+| 2026-12-25 | Ship | Apply MIT and push the project branch. | GPT-6.3 Astra | TODO | Git and PowerShell | Published overlap-mvp with the owner's chosen license. | [License](../LICENSE) |
+| 2026-12-25 | Automate | Verify both hosted CI outcomes. | GPT-6.3 Astra | TODO | GitHub Actions and REST API | Observed the expected failure and success and confirmed both artifact uploads. | [Runs and artifacts](demo.md) |

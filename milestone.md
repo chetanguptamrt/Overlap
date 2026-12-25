@@ -1,6 +1,6 @@
 # Milestones
 
-Milestones 0 through 6 are complete. Hosted CI verification and release preparation remain open. Check off tasks as evidence is recorded. Use **Completed** only when all acceptance criteria and test requirements are met. Record meaningful updates in the [evidence ledger](evidence/ledger.md) and test outcomes in the [testing log](evidence/testing.md).
+Milestones 0 through 7 are complete. Release publication remains open. Check off tasks as evidence is recorded. Use **Completed** only when all acceptance criteria and test requirements are met. Record meaningful updates in the [evidence ledger](evidence/ledger.md) and test outcomes in the [testing log](evidence/testing.md).
 
 ## Milestone 0 · Project setup and problem validation
 
@@ -136,14 +136,14 @@ Milestones 0 through 6 are complete. Hosted CI verification and release preparat
 
 ## Milestone 7 · GitHub Actions integration
 
-**Status** — In Progress
+**Status** — Completed
 
 **Goal** — Run tests and enforce compatibility outcomes in GitHub Actions.
 
 **Tasks**
 
 - [x] Add a workflow for type checking, unit tests, and Compose-backed integration tests.
-- [ ] Run the compatibility CLI and publish sanitized reports on success and failure.
+- [x] Run the compatibility CLI and publish sanitized reports on [success and failure](evidence/demo.md).
 - [x] Document how a repository can use the result as a CI gate.
 
 **Expected deliverables** — Checked-in workflow and a CI usage example.
@@ -164,7 +164,8 @@ Milestones 0 through 6 are complete. Hosted CI verification and release preparat
 - [x] Review documentation and prepare [draft release notes](docs/release-notes.md).
 - [x] Record the [local demo](evidence/demo.md) and link its test evidence.
 - [x] Apply the [MIT License](LICENSE).
-- [ ] Select a release channel, publish and link the release and hosted CI artifacts.
+- [x] Link the hosted CI artifacts in the demo.
+- [ ] Select a release channel, publish and link the release.
 
 **Expected deliverables** — Verified setup guide, release artifacts, completed evidence pack, and demo recording.
 

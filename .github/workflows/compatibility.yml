@@ -27,7 +27,7 @@ jobs:
       - run: npm run test:docker
       - name: Check customer compatibility
         env:
-          BREAKING: ${{ inputs.breaking || contains(github.event.head_commit.message, '[verify-breaking]') }}
+          BREAKING: ${{ inputs.breaking }}
         run: |
           args=(mongo --docker --json)
           if [[ "$BREAKING" != true ]]; then

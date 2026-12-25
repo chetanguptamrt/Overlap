@@ -163,7 +163,8 @@ Milestones 0 through 6 are complete. Hosted CI verification and release preparat
 - [x] Rehearse clean-checkout setup and run the full test suite.
 - [x] Review documentation and prepare [draft release notes](docs/release-notes.md).
 - [x] Record the [local demo](evidence/demo.md) and link its test evidence.
-- [ ] Select a license and release channel, publish and link the release and hosted CI artifacts.
+- [x] Apply the [MIT License](LICENSE).
+- [ ] Select a release channel, publish and link the release and hosted CI artifacts.
 
 **Expected deliverables** — Verified setup guide, release artifacts, completed evidence pack, and demo recording.
 

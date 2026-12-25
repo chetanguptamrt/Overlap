@@ -25,3 +25,7 @@ Use a TypeScript scenario factory to isolate IDs per run. The runner compares ex
 ## 2026-12-25 - MVP checks and delivery
 
 Use dual writes and fallback reads as the working field migration. Use BullMQ 5 with Redis 7.4 to test a real single-attempt job and count greeting side effects. Keep the worker checks in Docker mode. Restart the Express listeners on rollback while retaining database state. Use the Node.js 24 CLI's exit status as the workflow gate. [Rationale](../docs/design-decisions.md)
+
+## Licensing
+
+The project owner selected the [MIT License](../LICENSE) on 2026-12-25. The copyright notice uses the name on the repository's initial commit.

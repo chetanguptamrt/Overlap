@@ -262,7 +262,8 @@ See the [verification log](evidence/testing.md) for these checks.
 - [x] Prepare a local npm archive and draft release notes.
 - [x] Confirm npm organization ownership and [verify the scoped preview](evidence/testing.md). Registry publication remains untested.
 - [x] Obtain owner approval for merging and publishing v0.1.0.
-- [ ] Verify the npm package and GitHub release.
+- [x] Verify the [GitHub release](https://github.com/chetanguptamrt/Overlap/releases/tag/v0.1.0) after compatibility tests passed.
+- [ ] Verify the published npm package.
 
 ## Milestone 19 - Challenge demonstration
 

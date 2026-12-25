@@ -110,3 +110,10 @@ A fresh temporary Node 24 project installed the archive and reported zero known 
 ## 2026-12-25 - Public npm release
 
 After browser approval, npm accepted 0.1.0. Initial registry reads returned 404 or a staging placeholder. On retry, latest was 0.1.0 and its SHA-512 integrity matched the local archive. In a fresh Node 24 project, npm install -D @chetanguptamrt/overlap@0.1.0 --prefer-offline --no-fund succeeded with zero known vulnerabilities. npm warned about deprecated node-abort-controller and blocked the msgpackr-extract install script. Offline npx overlap init and npx overlap test passed both health checks against the same source. Separate revisions and worker behavior were outside this smoke test.
+## 2026-12-26 - Interactive replay
+
+Used the six results in [extended.cast](extended.cast) to prepare a static replay. The first narrow Chrome screenshot cropped the page because the window exceeded the requested width. Rechecked in a 390 px iframe and a 1264 px desktop viewport. At both widths the six button combinations showed the expected verdict, step count and scenario file with no horizontal overflow. Reviewed the screenshots. These checks cover the replay only.
+
+## 2026-12-26 - GitHub Pages preparation
+
+Parsed the workflow with YAML, checked the main branch trigger, upload path and deployment dependency, compiled the inline script and compared the six step sequences with extended.cast. All checks passed. GitHub reported Pages disabled. Hosted deployment and public access remain unverified.

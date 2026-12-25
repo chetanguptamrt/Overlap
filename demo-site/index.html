@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlap • Deployment compatibility lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f3;color:#182f31;font:16px/1.55 system-ui,sans-serif}
+main,nav,footer{width:min(1080px,92%);margin:auto}
+nav,footer,.row,.heading,.choices{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav,footer{padding:22px 0}
+nav{border-bottom:1px solid #d4ded6}
+.logo{display:flex;align-items:center;font-size:22px;font-weight:800;letter-spacing:-1px}
+svg{margin-right:10px}
+a{color:#006755;font-weight:650;text-underline-offset:4px}
+nav a,footer a{font-size:14px}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.04;letter-spacing:-.055em;margin:14px 0}
+h1 span{color:#087764}
+p{margin:8px 0;color:#465c5b;max-width:68ch}
+.hero{padding:36px 0 30px}
+small,.tag,code{font:600 13px/1.6 Consolas,monospace}
+small{color:#42605a;letter-spacing:.08em}
+.choices{margin-bottom:16px}
+.group{display:flex;gap:4px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:14px;color:#35514d;border:1px solid #cbd9d1;border-radius:9px;background:white;padding:10px 15px;cursor:pointer}
+button:hover{border-color:#007963}
+button[aria-pressed=true]{background:#153b3a;color:white;border-color:#153b3a}
+:focus-visible{outline:3px solid #2066cc;outline-offset:3px}
+article{border:1px solid #d5dfd9;border-radius:18px;background:white;overflow:hidden;box-shadow:0 8px 25px #143d3510}
+.heading{padding:20px 26px;border-bottom:1px solid #dce5df}
+h2{font-size:21px;margin:0;letter-spacing:-.03em}
+.grid{display:grid;grid-template-columns:1.1fr 1fr}
+section,aside{padding:24px 26px}
+aside{background:#143736;color:#fff}
+aside small{color:#a8dac9}
+aside p{color:#deebe6}
+.row{justify-content:flex-start;padding:10px 0;border-bottom:1px solid #e7eee9}
+.row b{font-size:13px;margin-left:auto}
+.tag{padding:4px 10px;border-radius:6px;background:#eaf0ed}
+.bad{color:#a83422;background:#ffe8df}
+.good{color:#00604c;background:#d9f7e9}
+.row code{overflow-wrap:anywhere}
+.flow{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+.flow code{padding:9px 12px;background:#27514e;color:#fff;border-radius:7px}
+#result{color:#ffb59c}
+#result.ok{color:#83e7c0}
+#source{display:inline-block;margin-top:18px;font-size:14px}
+footer{font-size:14px;color:#526663}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.heading,section,aside{padding:16px}.row{gap:6px}.row code{max-width:65%}button{padding:8px}.hero{padding:22px 0}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><svg width="43" height="31" viewBox="0 0 43 31" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="#173c3b" stroke-width="5"/><circle cx="28" cy="15" r="12" fill="none" stroke="#0a957b" stroke-width="5"/></svg>Overlap</div><a href="https://github.com/chetanguptamrt/Overlap">View on GitHub &#8599;</a></nav>
+<main>
+<div class="hero">
+<small>DEPLOYMENT COMPATIBILITY &nbsp; / &nbsp; v0.1.0</small>
+<h1>Two versions. One database.<br><span>Can both read the order?</span></h1>
+<p>Version 2 renames <code>quantity</code> to <code>units</code>. Compare six recorded test results to see what happens when old and new code share data. No services run in your browser.</p>
+</div>
+<div class="choices">
+<div class="group" role="group" aria-label="Scenario" id="suite">
+<button>Rolling deploy</button><button>Rollback</button><button>Worker</button>
+</div>
+<div class="group" role="group" aria-label="Writer" id="writer">
+<button>v1 writes</button><button>v2 writes</button>
+</div>
+</div>
+<article aria-live="polite">
+<div class="heading"><h2 id="title"></h2><span class="tag" id="status"></span></div>
+<div class="grid">
+<section><small>RECORDED STEPS</small><div id="steps"></div><a id="source">View scenario YAML &#8599;</a></section>
+<aside><small id="storage"></small>
+<div class="flow"><code id="field"></code> &#8594; <code id="reader"></code></div>
+<strong id="result"></strong><p id="reason"></p>
+</aside>
+</div>
+</article>
+</main>
+<footer><a href="https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/evidence/extended.cast">Original CLI recording &#8599;</a><a href="https://www.npmjs.com/package/@chetanguptamrt/overlap">Install from npm &#8599;</a></footer>
+<script>
+const runs = [
+  [
+    {
+      "title": "New reader opens a legacy order",
+      "steps": [
+        [
+          "passed",
+          "v1",
+          "POST /orders"
+        ],
+        [
+          "passed",
+          "v2",
+          "GET /orders/${order.id}"
+        ]
+      ],
+      "verdict": "compatible"
+    },
+    {
+      "title": "Legacy reader opens a new order",
+      "steps": [
+        [
+          "passed",
+          "v2",
+          "POST /orders"
+        ],
+        [
+          "failed",
+          "v1",
+          "GET /orders/${order.id}"
+        ]
+      ],
+      "verdict": "incompatible"
+    }
+  ],
+  [
+    {
+      "title": "Older data survives rollback",
+      "steps": [
+        [
+          "passed",
+          "v1",
+          "POST /orders"
+        ],
+        [
+          "passed",
+          "v2",
+          "GET /orders/${order.id}"
+        ],
+        [
+          "passed",
+          "v1",
+          "Rollback to old version"
+        ],
+        [
+          "passed",
+          "v1",
+          "GET /orders/${order.id}"
+        ]
+      ],
+      "verdict": "compatible"
+    },
+    {
+      "title": "Legacy service reads a new order after rollback",
+      "steps": [
+        [
+          "passed",
+          "v1",
+          "GET /health"
+        ],
+        [
+          "passed",
+          "v2",
+          "POST /orders"
+        ],
+        [
+          "passed",
+          "v1",
+          "Rollback to old version"
+        ],
+        [
+          "failed",
+          "v1",
+          "GET /orders/${order.id}"
+        ]
+      ],
+      "verdict": "incompatible"
+    }
+  ],
+  [
+    {
+      "title": "New worker handles legacy jobs",
+      "steps": [
+        [
+          "passed",
+          "v1",
+          "POST /dispatch"
+        ],
+        [
+          "passed",
+          "v2",
+          "Redis side effect"
+        ],
+        [
+          "passed",
+          "v2",
+          "GET /health"
+        ],
+        [
+          "passed",
+          "v1",
+          "Rollback to old version"
+        ],
+        [
+          "passed",
+          "v1",
+          "Redis side effect"
+        ],
+        [
+          "passed",
+          "v1",
+          "POST /dispatch"
+        ],
+        [
+          "passed",
+          "v1",
+          "Redis side effect"
+        ]
+      ],
+      "verdict": "compatible"
+    },
+    {
+      "title": "Legacy worker rejects the renamed quantity",
+      "steps": [
+        [
+          "passed",
+          "v2",
+          "POST /dispatch"
+        ],
+        [
+          "failed",
+          "v1",
+          "Redis side effect"
+        ]
+      ],
+      "verdict": "incompatible"
+    }
+  ]
+]
+const reasons = [
+  ['The new reader accepts both field names. It finds quantity on the legacy order and returns the expected count.',
+   'The old reader looks for quantity. The new order stores only units, so the write succeeds but the old API returns HTTP 500.'],
+  ['The order was written before the upgrade. The restarted v1 service can still read its original quantity field.',
+   'Rollback restarts v1 without undoing the database write. The order still contains units, which v1 cannot read.'],
+  ['The new worker accepts quantity. After rollback, the original Redis result remains and the old worker also handles a fresh job.',
+   'The old worker expects quantity in the job. The dispatch request succeeds, but the Redis result differs from the expected value.']
+]
+const byId = id => document.getElementById(id)
+const choice = [0, 1]
+function render() {
+  const [suite, writer] = choice
+  const run = runs[suite][writer]
+  const failed = run.verdict === 'incompatible'
+  for (const [index,id] of ['suite','writer'].entries()) {
+    Array.from(byId(id).children).forEach((button,i) => button.setAttribute('aria-pressed', String(choice[index] === i)))
+  }
+  byId('title').textContent = run.title
+  byId('status').textContent = failed ? 'Incompatible' : 'Compatible'
+  byId('status').className = 'tag ' + (failed ? 'bad' : 'good')
+  byId('steps').replaceChildren()
+  for (const [status,version,name] of run.steps) {
+    const row = document.createElement('div')
+    row.className = 'row'
+    for (const [tag,value,style] of [['span',version,'tag'],['code',name,''],['b',status,status === 'failed' ? 'tag bad' : 'tag good']]) {
+      const el = document.createElement(tag)
+      el.textContent = value
+      el.className = style
+      row.append(el)
+    }
+    byId('steps').append(row)
+  }
+  byId('storage').textContent = suite === 2 ? 'BULLMQ JOB' : 'MONGODB ORDER'
+  byId('field').textContent = writer ? '{ units: 2 }' : '{ quantity: 2 }'
+  byId('reader').textContent = suite === 1 ? 'v1 after rollback' : (writer ? 'v1' : 'v2') + (suite === 2 ? ' worker' : ' reader')
+  byId('result').textContent = suite === 2 ? (failed ? 'Redis value differed' : 'Redis checks passed') : (failed ? 'Expected HTTP 200, received 500' : 'HTTP 200 with quantity = 2')
+  byId('result').className = failed ? '' : 'ok'
+  byId('reason').textContent = reasons[suite][writer]
+  byId('source').href = 'https://github.com/chetanguptamrt/Overlap/blob/v0.1.0/examples/orders/' + ['overlap.config','rollback','worker'][suite] + '.yml'
+}
+for (const [index,id] of ['suite','writer'].entries()) {
+  Array.from(byId(id).children).forEach((button,i) => {
+    button.onclick = () => { choice[index] = i; render() }
+  })
+}
+render()
+</script>
+</body>
+</html>

@@ -1,6 +1,31 @@
 # Overlap
 
-Overlap checks whether two application versions can safely share data during deployment. Run an HTTP scenario against two Git revisions of a Node.js API, inspect the results in a local dashboard, or use an exit code in CI. Built for the GeeksforGeeks × OpenAI Build with Codex challenge.
+[![Compatibility](https://github.com/chetanguptamrt/Overlap/actions/workflows/compatibility.yml/badge.svg?branch=main)](https://github.com/chetanguptamrt/Overlap/actions/workflows/compatibility.yml) · [npm package](https://www.npmjs.com/package/@chetanguptamrt/overlap) · [MIT license](LICENSE) · [Release notes](docs/release-notes.md)
+
+**Can the old version read what the new version just wrote?** Overlap tests rolling deployments and rollbacks by running two revisions of a Node.js API against shared, disposable infrastructure.
+
+In the [order example](examples/orders/server.mjs), v2 stores `units` where v1 expects `quantity`. The write succeeds. The next read on v1 returns HTTP 500. Rolling back leaves the incompatible order in MongoDB.
+
+## Explore six recorded checks
+
+Open [demo-site/index.html](demo-site/index.html) in a browser after downloading the repository. Select **v1 writes** to see a passing read, then **v2 writes** to reproduce the failure in the replay. Switch to **Rollback** or **Worker** to compare the other cases. The replay uses [recorded CLI output](evidence/extended.cast) and needs no services.
+
+![Overlap replay showing a successful v2 order write followed by an HTTP 500 on v1](docs/demo.png)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[YAML scenario] --> B[Overlap runner]
+    B --> C[Old API]
+    B --> D[New API]
+    C <--> E[(Shared MongoDB or Redis)]
+    D <--> E
+    B --> F[Assertions]
+    F --> G[Dashboard and CI report]
+```
+
+Built for the GeeksforGeeks × OpenAI Build with Codex challenge. [Development evidence](evidence/README.md)
 
 ## Try the dashboard
 

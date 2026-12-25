@@ -1,0 +1,21 @@
+# Terminal demonstration
+
+[Play the local recording](demo.cast) using `asciinema play evidence/demo.cast` from the repository root with an asciinema v2-compatible player. This terminal recording captures actual CLI stdout and exit codes, with command prompts and short pauses added for readability.
+
+| Command | Observed exit | What to look for |
+| --- | --- | --- |
+| `node src/cli.ts mongo` | 1 | Four passing controls, then MISSING_NAME. |
+| `node src/cli.ts mongo --compatible` | 0 | The old reader can read the dual-written record. |
+| `node src/cli.ts rollback` | 1 | The saved record survives restart but the old reader rejects it. |
+| `node src/cli.ts jobs --compatible` | 0 | A v1 worker consumes the v2 job. |
+
+## Recording checklist
+
+- [x] Run from a clean checkout and confirm exit codes.
+- [x] Check the captured output for sensitive data.
+- [x] Rehearse startup and verify cleanup.
+- [x] Record and review the local CLI walkthrough.
+- [ ] Link a hosted CI run and downloadable pass and failure artifacts.
+- [ ] Add the final release link after publication.
+
+See the [test log](testing.md) and [draft release notes](../docs/release-notes.md).

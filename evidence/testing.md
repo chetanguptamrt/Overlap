@@ -1,0 +1,67 @@
+# Testing log
+
+Record the date, environment, exact command or procedure, actual outcome, and any failure, fix, or retry. Include a sanitized artifact link when available.
+
+## 2026-12-25 · Repository baseline
+
+- Environment — Windows workspace, PowerShell, and Git.
+- Commands — `git status --short`, `git ls-files`, and `git log -1 --oneline`.
+- Result — The working tree was clean at intake. Only `README.md` was tracked, at initial commit `5b37208`.
+- Runtime coverage — No package manifest, Compose fixture, or application tests existed at intake. See [Milestone 1](../milestone.md) for the first runtime test requirements.
+
+## 2026-12-25 · Documentation verification
+
+- Environment — Windows workspace with PowerShell, Git, and Python.
+- Procedure — Ran `git diff --check` and passed an inline verifier to `python -` from PowerShell. The verifier checked the requested Markdown file set, file headings, line endings, trailing whitespace, local link targets, milestone sections and statuses, and the ledger's eight-column format.
+- Result — The documentation checks passed. See the [review entry](reviews.md) for the cross-document consistency check.
+- Runtime coverage — Application and integration tests are pending implementation.
+
+## 2026-12-25 · Milestone 0 validation
+
+- Environment — Windows PowerShell, Python and Git.
+- Procedure — Ran `git diff --check` and `git diff --cached --check`. Piped an inline script to `python -` to resolve relative Markdown links from each file, check table widths and trailing whitespace, and inspect the brief for source domains, HTTP operations, outcomes, and the Vitest expectation. Checked milestone numbering and the eight pending runtime milestones.
+- First attempt — The status count assertion failed when the PowerShell pipeline passed a literal em dash to Python. Replaced the literal in the verifier with the ASCII escape `\u2014`. The rerun passed across 12 Markdown files. Git reported line-ending conversion warnings and no whitespace errors.
+- Scope — These checks validate documentation. The [planned integration test](../docs/problem-validation.md) will first run in Milestone 1.
+
+## 2026-12-25 · Milestone 1 reproduction
+
+- Windows PowerShell, Node.js 24.15.0, npm 12.2.3, TypeScript 5.9.3 and Vitest 4.1.12. Registry access failed with EACCES in the sandbox. The authorized `npm.cmd install --no-audit --no-fund` retry succeeded. `npm.cmd run typecheck` passed.
+- Docker CLI 29.4.0 and Compose 5.1.1. `docker compose config --quiet` passed with a Docker config access warning. The image pull failed because Desktop could not start. Desktop was stopped. No standalone engine was available to verify Compose startup or teardown.
+- Native path — Set `MONGOD_BINARY` to the temporary MongoDB 8.0.12 executable extracted from the official checksum-verified archive. The sandbox blocked the first `npm.cmd test` loopback connection with EACCES. Repeating with loopback access passed 1 of 1 tests. Repeated with the installed MongoDB 8.3 executable using the [README commands](../README.md) and passed 1 of 1 again.
+- Both successful runs checked two stored document shapes and distinct IDs, two HTTP 200 reads with exact values, then HTTP 500 with `MISSING_NAME` for the v1 read of the v2 record. The test owns a separate directory and process per run. The installed service's database was never used.
+
+### 2026-12-25 · Installation recheck
+
+Repeated the README's native PowerShell test with the installed MongoDB 8.3 executable. Vitest passed 1 of 1 and no temporary fixture directory remained. Initial sandbox command lookup failed. With access to the WinGet directory and a refreshed PATH, `docker version` identified CLI 29.10.2 but could not connect to the default engine pipe. `docker compose version` reported an unknown command.
+
+### 2026-12-25 · Native default and updated Docker installation
+
+- Windows PowerShell — `npm.cmd test` passed 1 of 1 with automatic MongoDB 8.3 discovery. No temporary fixture directory remained. `npm.cmd run typecheck` passed after adding the Vite type reference for the test mode.
+- `dockerd --version` reported 29.10.2 and `docker compose version` reported 5.8.1. `docker compose config --quiet` passed. `npm.cmd run test:docker` stopped at the engine check because the default Docker named pipe was unavailable. Compose startup and teardown remain unverified.
+
+### 2026-12-25 · Standalone Linux Docker verification
+
+- Windows 11 Home lacked the WSL runtime. The initial installation needed elevation. Elevated WinGet installed WSL 3.0.5. Imported Alpine 3.25.1 as `OverlapDocker`. Retried package installation after a DNS error. Corrected the WSL boot command and supplied the absolute Docker proxy path after the initial daemon startup failure.
+- Verified Docker Engine 29.10.2 and Compose 5.8.1 inside WSL 2. Pulled `mongo:8.0`. Both `npm.cmd run typecheck` and `npm.cmd test` passed.
+- `npm.cmd run test:docker` passed 1 of 1. The two same-version reads succeeded and v1 returned the expected HTTP 500 with `MISSING_NAME` for the v2 record. Inside WSL, `docker ps -aq` and `docker volume ls -q` returned empty results and `docker network ls` showed only the three built-in networks.
+- Ran `wsl.exe --terminate OverlapDocker` with no containers present, then repeated `npm.cmd run test:docker`. The daemon started automatically, the test passed 1 of 1, and Compose removed the project container and network.
+
+## 2026-12-25 · Milestone 2
+
+Windows PowerShell, Node.js 24 and Vitest 4.1.12. The initial native run passed with a warning that the MongoDB client's timeoutMS option had no effect. Switched to socketTimeoutMS and reran.
+
+- `npm.cmd run typecheck` passed. `npm.cmd test` passed 5/5 with native MongoDB. `npm.cmd run test:docker` passed 5/5 with MongoDB 8.0 in WSL.
+- Both modes ran two scenarios concurrently with separate listeners and identical unique probe keys in independent databases. Both runs returned four passed steps followed by the expected v1 read mismatch. A separate injected startup failure returned an execution error. Tests confirmed closed listeners after both paths.
+- Unit checks covered matching and empty sequences, step exceptions, early termination and cleanup failure after a mismatch. In OverlapDocker, `docker ps -aq` and `docker volume ls -q` returned no entries and `docker network ls` showed only built-in networks.
+
+## 2026-12-25 - Milestones 3 through 8
+
+Windows PowerShell, Node.js 24, Vitest 4.1.12, native MongoDB 8.3 and WSL Docker with MongoDB 8.0 and Redis 7.4.
+
+- M3: `npm.cmd test` passed nine tests including both field directions with compatible and breaking fixtures.
+- M4: `npm.cmd run test:docker -- tests/jobs.test.ts` passed five checks. Type checking exposed a missing list operation on BullMQ's client interface. Switched to a hash with unique keys and repeated all five checks successfully. The lost-observer case closed the queue before observation.
+- M5: `npm.cmd test -- tests/customers.test.ts` passed eight checks including both rollbacks. The old listener restarted, a new write succeeded and the preserved customer produced the expected read outcome.
+- M6: `npm.cmd test -- tests/cli.test.ts` passed six checks covering text and JSON with exit codes 0, 1 and 2.
+- M7: Locally ran `node src/cli.ts mongo --docker --json --compatible` (0) and `node src/cli.ts mongo --docker --json` (1). Hosted workflow and artifact upload await a GitHub run.
+- M8: Exported a clean working snapshot using a separate temporary Git index and checkout-index. Ran `npm.cmd ci --no-audit --no-fund`, `npm.cmd run typecheck`, `npm.cmd test` (17 passed, five Docker-only tests skipped), and `npm.cmd run test:docker` (22 passed). npm warned about deprecated transitive packages and a blocked optional msgpackr-extract install script. Both suites ran successfully with the default install policy.
+- Recorded four clean-checkout CLI runs in [demo.cast](demo.cast). After the demo, Docker listed no containers or volumes and only its default networks. No native fixture directory remained.

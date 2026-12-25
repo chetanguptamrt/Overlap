@@ -1,0 +1,10 @@
+{"version": 2, "width": 100, "height": 30, "title": "Overlap compatibility checks", "duration": 21.511}
+[0.0, "o", "$ node src/cli.ts mongo\r\n"]
+[1.006, "o", "mongo/v2/breaking\r\n  passed  v1  create customer\r\n  passed  v1  read v1 customer\r\n  passed  v2  create customer\r\n  passed  v2  read v2 customer\r\n  failed  v1  read v2 customer\r\n    expected {\"status\":200,\"body\":{\"name\":\"Rahul\"}}\r\n    observed {\"status\":500,\"body\":{\"code\":\"MISSING_NAME\"}}\r\nincompatible\r\nexit 1\r\n\r\n"]
+[4.007, "o", "$ node src/cli.ts mongo --compatible\r\n"]
+[4.963, "o", "mongo/v2/compatible\r\n  passed  v1  create customer\r\n  passed  v1  read v1 customer\r\n  passed  v2  create customer\r\n  passed  v2  read v2 customer\r\n  passed  v1  read v2 customer\r\ncompatible\r\nexit 0\r\n\r\n"]
+[7.963, "o", "$ node src/cli.ts rollback\r\n"]
+[9.121, "o", "rollback/v2/breaking\r\n  passed  v1  create customer\r\n  passed  v1  read v1 customer\r\n  passed  v2  create customer\r\n  passed  v2  read v2 customer\r\n  passed  v1  restart v1 and verify preserved v2 write\r\n  passed  v1  read v1 customer\r\n  passed  v1  create customer\r\n  failed  v1  read v2 customer\r\n    expected {\"status\":200,\"body\":{\"name\":\"Rahul\"}}\r\n    observed {\"status\":500,\"body\":{\"code\":\"MISSING_NAME\"}}\r\nincompatible\r\nexit 1\r\n\r\n"]
+[12.121, "o", "$ node src/cli.ts jobs --compatible\r\n"]
+[18.51, "o", "jobs/v2/compatible\r\n  passed  v1  consume v2 greeting\r\ncompatible\r\nexit 0\r\n\r\n"]
+[21.511, "o", "End of demo\r\n"]

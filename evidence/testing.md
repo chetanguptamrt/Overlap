@@ -86,3 +86,15 @@ Checked the three official v6 action manifests for node24. Parsed the workflow w
 The initial type check rejected queue.client after the BullMQ 6.9.2 upgrade. Switched to queue.backend.client. All five job tests then failed during startup with the Redis client dependency missing. Added ioredis 6.2.0 and reran `npm.cmd run test:docker -- tests/jobs.test.ts` successfully (5/5). Local type checking and build passed. Vitest listed 24 Docker-mode tests.
 
 [GitHub Actions on 1b76a65](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974) passed installation, type checking, build, Docker suite, compatibility gate and [artifact upload](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974/artifacts/17858937521). The completed job had zero annotations.
+
+## 2026-12-25 - Milestone 15
+
+Windows PowerShell and Node.js 24. The native npm test suite passed 20 tests with five Docker-only cases skipped. The new test exercised a missing manifest, entry detection, custom health route, existing file protection, Git main and HEAD selection, and validation of an empty scenario list.
+
+Ran `npm pack` and installed the local archive with MongoDB driver 7 into an independent temporary inventory application. The installed `overlap init --health /ready` detected stock.mjs and created a local two-process configuration. Both readiness checks passed (exit 0). Appending a new-version stock write followed by a legacy read reproduced HTTP 409 instead of 200 (exit 1). The temporary project was removed.
+
+## 2026-12-25 - External workers, rollback and dashboard review
+
+The initial Docker authorization review hit a usage limit. On retry after the reset, npm run test:docker -- tests/external.test.ts passed all five external checks with MongoDB and Redis. The native suite passed 22 with six Docker-only cases skipped. Type checking passed.
+
+The first recording attempt stopped with newProcessExited. The cause was undetermined. Added a small allowlist of startup error categories and selected listener ports below the usual ephemeral range. On retry, every suite in the [recording](extended.cast) produced one compatible and one incompatible result, with exit 1. An isolated Node DOM stub exercised scenario selection by verdict, an empty result, rollback readiness and Redis mismatch text. The rendered local MP4 decoded to 418 frames at 10 fps.

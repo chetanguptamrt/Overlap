@@ -8,4 +8,4 @@ Use Node.js 24 and npm. MongoDB checks can use a local MongoDB executable or Doc
 
 ## Verification and limitations
 
-The [test log](../evidence/testing.md) records verification. The [terminal demo](../evidence/demo.cast) shows the original fixture results. External scenarios currently support trusted Node HTTP applications using MongoDB. Worker and rollback commands use bundled fixtures. This preview uses the [MIT License](../LICENSE). Publication is on hold.
+The [test log](../evidence/testing.md) records verification. The [expanded demo](../evidence/extended.cast) covers external order reads, process rollback and Redis worker effects. Use `overlap init` to generate a readiness scenario. External applications must run as trusted Node HTTP processes and honor the injected environment. Redis assertions check string values. This preview uses the [MIT License](../LICENSE). Publication is on hold.

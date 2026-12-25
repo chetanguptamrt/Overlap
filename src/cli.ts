@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util'
 import { runConfig } from './external.ts'
+import { init } from './init.ts'
+import { SetupError } from './config.ts'
 import { dashboard } from './dashboard.ts'
 import { customerScenario } from './customer-scenario.ts'
 import { provision } from './environment.ts'
 import { runJobs } from './jobs.ts'
 import { runScenario, type RunResult } from './runner.ts'
 
-const usage = 'overlap <test|ui|mongo|jobs|rollback> [--config file] [--compatible] [--reverse] [--docker] [--json]'
+const usage = `overlap init [--entry server.js] [--health /health] [--config file]
+overlap <test|ui|mongo|jobs|rollback> [--config file] [--compatible] [--reverse] [--docker] [--json]`
 const codes = { compatible: 0, incompatible: 1, 'execution-error': 2 }
 
 function report(scenario: string, result: RunResult, json: boolean) {
@@ -33,6 +36,8 @@ async function main() {
     allowPositionals: true,
     options: {
       config: { type: 'string' },
+      entry: { type: 'string' },
+      health: { type: 'string' },
       compatible: { type: 'boolean', default: false },
       reverse: { type: 'boolean' },
       docker: { type: 'boolean', default: false },
@@ -42,6 +47,22 @@ async function main() {
   })
   if (values.help) return console.log(usage)
   const [kind] = positionals
+  if (kind === 'init' && positionals.length === 1) {
+    if (values.reverse || values.compatible || values.docker || values.json) throw new Error('Unsupported option')
+    const file = values.config ?? 'overlap.config.yml'
+    try {
+      const { entry, versions } = await init(file, values.entry, values.health)
+      console.log('Created', file, 'for', entry)
+      console.log(versions ? 'Comparing ' + versions.old + ' with HEAD (committed files only).'
+        : 'Using the working directory for both versions. Set versions.old and versions.new to compare Git revisions.')
+      console.log('Review the health checks and add a cross-version scenario before running npx overlap test.')
+    } catch (error) {
+      console.error(error instanceof SetupError ? error.message : 'Check the project folder and entry file.')
+      process.exitCode = 2
+    }
+    return
+  }
+  if (values.entry !== undefined || values.health !== undefined) throw new Error('Unsupported option')
   if ((values.config && kind !== 'test' && kind !== 'ui') ||
       ((kind === 'test' || kind === 'ui') && (values.reverse || values.compatible))) {
     throw new Error('Unsupported option')
@@ -49,8 +70,8 @@ async function main() {
   if (kind === 'ui' && positionals.length === 1) {
     try {
       await dashboard(values.config, values.docker)
-    } catch {
-      console.error('Dashboard startup failed. Check the configuration, entry point and Git revisions.')
+    } catch (error) {
+      console.error(error instanceof SetupError ? error.message : 'Dashboard startup failed. Check the configuration, entry point and Git revisions.')
       process.exitCode = 2
     }
     return
@@ -61,7 +82,8 @@ async function main() {
       if (values.json) console.log(JSON.stringify(run))
       else for (const result of run.reports) report(result.scenario, result, false)
       process.exitCode = Math.max(...run.reports.map(result => codes[result.verdict]))
-    } catch {
+    } catch (error) {
+      if (error instanceof SetupError) console.error(error.message)
       report('configuration', {
         verdict: 'execution-error', steps: [], errors: [{ phase: 'startup', kind: 'CheckConfigOrGitRevision' }],
       }, values.json)

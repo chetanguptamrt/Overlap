@@ -7,6 +7,24 @@ const legacy = process.env.OVERLAP_VERSION === 'old'
 const app = express()
 app.use(express.json())
 app.get('/health', (_, res) => res.sendStatus(200))
+if (process.env.REDIS_URL) {
+  const { Queue, Worker } = await import('bullmq')
+  const connection = { host: '127.0.0.1', port: Number(new URL(process.env.REDIS_URL).port) }
+  const queue = new Queue('dispatch', { connection })
+  if (process.env.OVERLAP_WORKER === process.env.OVERLAP_VERSION) {
+    const redis = await queue.backend.client
+    const worker = new Worker('dispatch', async job => {
+      const count = legacy ? job.data.quantity : job.data.units ?? job.data.quantity
+      const result = count === 2 ? process.env.OVERLAP_VERSION + '-sent' : 'rejected'
+      await redis.set('dispatch-result', result)
+    }, { connection })
+    await worker.waitUntilReady()
+  }
+  app.post('/dispatch', async (_, res) => {
+    await queue.add('ship', legacy ? { quantity: 2 } : { units: 2 })
+    res.sendStatus(202)
+  })
+}
 app.post('/orders', async (req, res) => {
   const { item, quantity } = req.body
   if (typeof item !== 'string' || !Number.isInteger(quantity) || quantity < 1) {

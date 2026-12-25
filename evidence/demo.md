@@ -30,3 +30,5 @@ GitHub requires sign-in for artifact downloads and retains them for a limited ti
 ## Expanded local walkthrough
 
 Run `npm run ui` in the project root. Open the printed address, select both order directions and compare the HTTP 200 and 500 reads. Rerun and export JSON. Show the [scenario](../examples/orders/overlap.config.yml) and the [Git comparison test](../tests/external.test.ts). The earlier terminal recording covers only the original built-in scenarios.
+
+[Replay the expanded recording](extended.cast) with `asciinema play evidence/extended.cast`. It captures the HTTP, rollback and Redis examples in sequence. Each example deliberately exits 1 because one of its two directions or cases breaks. The local silent MP4 presentation shortens startup waits and adds explanatory captions to the recorded output.

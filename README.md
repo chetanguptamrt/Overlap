@@ -15,7 +15,16 @@ Open the loopback URL printed after setup. With no local configuration, the dash
 
 ## Check your own Node.js API
 
-From Overlap's root, run `npm pack`. Install the resulting file in your application with `npm install -D /path/to/overlap-0.1.0-pre.0.tgz`. Save the following as `overlap.config.yml` at the application repository root. Adapt the entry point, revisions and routes to your API.
+From Overlap's root, run `npm pack`. In your application's root directory, install the archive and create a starter file.
+
+```sh
+npm install -D /path/to/overlap-0.1.0-pre.0.tgz
+npx overlap init
+```
+
+`init` creates `overlap.config.yml` once. It looks for a direct Node start script, then the package main file, then common server files. Override detection with `npx overlap init --entry src/api.js --health /ready`. Use `--config another.yml` to create a separate file.
+
+Review the selected versions. Overlap prefers a distinct local `main` or `master` branch, then the previous commit, when both commits contain the entry file. Otherwise it starts the working directory twice. The starter expects HTTP 200 from both health routes. A passing starter confirms readiness only. Add a write on one version and a read on the other to test shared data. For example, adapt this complete configuration to your API.
 
 ```yaml
 entry: server.mjs
@@ -41,6 +50,21 @@ Run `npx overlap test`, `npx overlap test --json` or `npx overlap ui`. Pass `--c
 - Supply trusted local Git refs. Each snapshot uses a separate temporary checkout. Overlap runs `npm ci --ignore-scripts` when a lockfile exists. Use a directly runnable Node entry point with no build step. Without `versions`, both processes run in the configuration directory and can branch on `OVERLAP_VERSION` (`old` or `new`).
 - Both processes must listen on the supplied `HOST` and `PORT`, use the temporary `MONGODB_URI`, and return a successful readiness response within 30 seconds. Use foreground processes and synthetic data. Application code runs locally with your account's filesystem permissions. Use only revisions configured for isolated testing.
 - Each scenario starts fresh processes and MongoDB. Steps accept GET, POST, PUT, PATCH or DELETE and an optional JSON body for requests other than GET. A saved JSON object's top-level string or number can be referenced in a later path. Expected body fields are compared exactly, ignoring other top-level fields. Keep credentials out of scenario names, paths and payloads.
+
+## Check a rollback or Redis worker
+
+Run the [order rollback](examples/orders/rollback.yml) and [worker](examples/orders/worker.yml) examples from the repository root.
+
+```sh
+node src/cli.ts test --config examples/orders/rollback.yml
+node src/cli.ts ui --config examples/orders/worker.yml
+```
+
+Each example includes a passing and a breaking scenario. The CLI exits 1 when it detects the intended mismatch. Filter the dashboard by verdict and select a scenario to see the failed step. Export JSON includes every scenario.
+
+- Insert `- rollback: true` after a new-version request and before an old-version check. Overlap stops both processes, restarts only the old entry point, checks readiness and keeps saved response IDs, MongoDB and any Redis data. Only old-version requests can follow the transition.
+- Set `redis: { worker: new }` or `redis: { worker: old }` on a scenario to start disposable Redis in Docker. Both processes receive `REDIS_URL` and `OVERLAP_WORKER`. Start the consumer only when `OVERLAP_VERSION === OVERLAP_WORKER`. Rollback selects the old worker.
+- After an HTTP request enqueues work, add `- { redisKey: dispatch-result, equals: new-sent, timeoutMs: 5000 }`. Overlap polls a Redis string key for an exact match. Use a distinct key or value for each side effect. The report shows matched, missing or different. The default deadline is five seconds. A failed Redis connection is an execution error.
 
 ## The problem
 

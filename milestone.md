@@ -220,8 +220,52 @@ Milestones 0 through 7 are complete. Release publication remains open. Check off
 **Status** - In Progress
 
 - [x] Verify the local order example and built dashboard.
-- [ ] Record the final expanded walkthrough.
+- [x] Record the [expanded walkthrough](evidence/extended.cast).
 - [x] Verify the updated [hosted workflow](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974) and confirm the Node 20 warning is resolved.
 - [ ] Complete publication from Milestone 8 once the release hold is lifted.
 
 See the [verification log](evidence/testing.md) for these checks.
+
+## Milestone 15 - Developer onboarding
+
+**Status** - Completed
+
+**Goal** - Generate a validated starting configuration from a Node.js application.
+
+- [x] Discover the package, server entry and available Git baseline.
+- [x] Generate a readiness scenario with explicit overrides and protect existing files.
+- [x] Validate setup inputs and provide actionable errors.
+- [x] Install the packed CLI in an independent inventory application and verify a cross-version failure.
+
+**Acceptance and tests** - The [CLI tests](tests/init.test.ts) verify discovery, file preservation and malformed configuration handling. The [testing log](evidence/testing.md) records the separate application exercise.
+
+## Milestone 16 - External workers and rollback
+
+**Status** - Completed
+
+- [x] Select a Redis worker in YAML, verify side effects with deadlines and mask their values.
+- [x] Restart the old application with saved IDs and preserved database state.
+- [x] Test each producer direction and both rollback outcomes with disposable services.
+
+## Milestone 17 - Dashboard review
+
+**Status** - Completed
+
+- [x] Add verdict filtering, selected scenario titles and an empty state.
+- [x] Show rollback readiness and Redis outcomes separately from HTTP statuses.
+- [x] Check rendering and update the project guide.
+
+## Milestone 18 - Distribution
+
+**Status** - In Progress
+
+- [x] Prepare a local npm archive and draft release notes.
+- [ ] Confirm an available npm scope and authorized registry access.
+- [ ] Publish only after the owner lifts the branch-only hold.
+
+## Milestone 19 - Challenge demonstration
+
+**Status** - In Progress
+
+- [x] Capture the expanded CLI walkthrough and prepare [submission copy](evidence/submission.md).
+- [ ] Confirm entrant details, submission destination and permission to submit.

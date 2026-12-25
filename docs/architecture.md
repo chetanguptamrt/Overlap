@@ -51,3 +51,9 @@ New operations and assertions can be added once another scenario requires them. 
 The YAML loader validates the scenario before provisioning. A local Git comparison resolves both commit IDs and uses a temporary index per checkout. The snapshots live for one suite. Each scenario receives fresh foreground Node processes and a fresh MongoDB instance. Application code must use the supplied loopback binding and database configuration. Readiness uses the configured health route with a 30-second deadline. HTTP steps reject off-origin URLs and disable redirects. Response references are scoped to one scenario.
 
 The loopback-only Express dashboard holds the latest suite result in memory. Only a same-origin POST can rerun the configured suite. The server rejects overlapping requests and offers the same report as the CLI through GET /report. The UI displays only status and field mismatch metadata.
+
+## External worker and rollback steps
+
+A scenario with redis.worker provisions a disposable Redis instance. Both processes receive the same REDIS_URL and worker selection. The application activates the nominated consumer. A redisKey check polls a string key and reports a match, a different value or an absent key. Connection exceptions become execution errors. The check verifies the observable effect. Apps that need job-level diagnostics should expose a test endpoint for explicit HTTP assertions.
+
+A rollback step disposes both application processes and starts the old entry with the original database endpoints. The worker selection changes to old. A successful health check allows subsequent steps to reuse earlier saved IDs. Configuration validation rejects new-version requests after the transition.

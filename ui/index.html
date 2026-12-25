@@ -28,11 +28,19 @@
     </section>
     <div class="columns">
       <section class="panel">
-        <h2>Scenarios</h2>
+        <div class="filters">
+          <h2>Scenarios</h2>
+          <select id="filter" aria-label="Filter scenarios by verdict">
+            <option value="">All results</option>
+            <option value="incompatible">Incompatible</option>
+            <option value="execution-error">Execution errors</option>
+            <option value="compatible">Compatible</option>
+          </select>
+        </div>
         <div id="scenarios"></div>
       </section>
       <section class="panel" aria-live="polite">
-        <h2>Execution details</h2>
+        <h2 id="title">Execution details</h2>
         <div id="detail"></div>
       </section>
     </div>

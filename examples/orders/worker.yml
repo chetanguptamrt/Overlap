@@ -1,0 +1,17 @@
+entry: server.mjs
+scenarios:
+  - name: New worker handles legacy jobs
+    redis: { worker: new }
+    steps:
+      - { version: old, method: POST, path: /dispatch, expect: { status: 202 } }
+      - { redisKey: dispatch-result, equals: new-sent }
+      - { version: new, method: GET, path: /health, expect: { status: 200 } }
+      - rollback: true
+      - { redisKey: dispatch-result, equals: new-sent }
+      - { version: old, method: POST, path: /dispatch, expect: { status: 202 } }
+      - { redisKey: dispatch-result, equals: old-sent }
+  - name: Legacy worker rejects the renamed quantity
+    redis: { worker: old }
+    steps:
+      - { version: new, method: POST, path: /dispatch, expect: { status: 202 } }
+      - { redisKey: dispatch-result, equals: old-sent, timeoutMs: 2000 }

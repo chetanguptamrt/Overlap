@@ -1,6 +1,6 @@
 import { execFile, spawn, spawnSync } from 'node:child_process'
 import { promisify } from 'node:util'
-import { randomUUID } from 'node:crypto'
+import { randomInt, randomUUID } from 'node:crypto'
 import { once } from 'node:events'
 import { globSync } from 'node:fs'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -14,13 +14,25 @@ import { existsSync } from 'node:fs'
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url))
 export const packageRoot = existsSync(join(sourceRoot, 'compose.yaml')) ? sourceRoot : join(sourceRoot, '..')
 
-export async function availablePort() {
+async function probePort(port: number) {
   await using probe = createServer()
-  probe.listen(0, '127.0.0.1')
+  probe.listen(port, '127.0.0.1')
   await once(probe, 'listening')
   const address = probe.address()
   if (!address || typeof address === 'string') throw new Error('Expected a TCP port')
   return address.port
+}
+
+export async function availablePort() {
+  // Keep subprocess listeners outside the usual ephemeral range used by outgoing readiness probes.
+  for (let attempt = 0; attempt < 10; attempt++) {
+    try {
+      return await probePort(randomInt(12000, 32000))
+    } catch (error) {
+      if (!(error instanceof Error && 'code' in error && error.code === 'EADDRINUSE')) throw error
+    }
+  }
+  return probePort(0)
 }
 
 async function startNative(binary: string, cleanup: AsyncDisposableStack) {

@@ -9,6 +9,7 @@ function element(tag, text, className = '') {
 }
 
 function select(report, index) {
+  byId('title').textContent = report.scenario
   Array.from(byId('scenarios').children).forEach((item, i) => {
     item.setAttribute('aria-pressed', String(i === index))
   })
@@ -21,6 +22,15 @@ function select(report, index) {
     detail.append(row)
     if (step.observation) {
       const { expected, observed } = step.observation
+      if (typeof observed === 'string') {
+        row.append(element('code', observed))
+        if (step.status === 'failed') {
+          detail.append(element('div', observed === 'missing'
+            ? 'The expected Redis key was missing at the deadline.'
+            : 'The Redis value differed from the expected result at the deadline.', 'notice failed'))
+        }
+        continue
+      }
       row.append(element('code', 'HTTP ' + observed.status))
       if (step.status === 'failed') {
         const reason = expected.status !== observed.status
@@ -49,12 +59,27 @@ function render({ reports, revisions }) {
     group.append(element('small', label), element('strong', count, key))
     byId('counts').append(group)
   }
+  function applyFilter() {
+    const filter = byId('filter').value
+    list(filter ? reports.filter(report => report.verdict === filter) : reports, filter || verdict)
+  }
+  byId('filter').onchange = applyFilter
+  applyFilter()
+}
+
+function list(reports, verdict) {
   byId('scenarios').replaceChildren()
+  if (!reports.length) {
+    byId('title').textContent = 'Execution details'
+    byId('detail').replaceChildren()
+    byId('scenarios').append(element('p', 'No scenarios match this filter.', 'empty'))
+    return
+  }
   reports.forEach((report, i) => {
     const button = element('button', report.scenario, 'scenario')
     const result = element('div', '', 'result')
     result.append(element('span', labels[report.verdict], 'badge ' + report.verdict),
-      element('small', report.steps.length + ' steps'))
+      element('small', report.steps.length + (report.steps.length === 1 ? ' step' : ' steps')))
     button.append(result)
     button.onclick = () => select(report, i)
     byId('scenarios').append(button)

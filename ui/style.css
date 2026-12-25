@@ -29,6 +29,12 @@ code { font: 14px/1.6 Consolas,monospace; overflow-wrap: anywhere }
 .columns { display: grid; grid-template-columns: 4fr 6fr; gap: 22px; margin: 24px 0 60px }
 .panel { min-width: 0 }
 h2 { font-size: 17px; padding: 19px 23px; border-bottom: 1px solid #e6e9f0 }
+.filters { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid #e6e9f0; padding: 14px 22px }
+.filters h2 { border: none; padding: 0 }
+#filter { font: inherit; font-size: 13px; color: inherit; background: white; border: 1px solid #d7ddea; border-radius: 6px; padding: 7px }
+#title { overflow-wrap: anywhere }
+.empty { padding: 20px; color: #626e85 }
+.step code:last-child { flex: 0 0 auto; min-width: 0 }
 .scenario { display: block; width: 100%; border: 0; border-radius: 0; border-bottom: 1px solid #e6e9f0; text-align: left; padding: 20px 23px; overflow-wrap: anywhere; font-weight: 600 }
 .scenario:hover, a:hover { background: #f5f6fb }
 .scenario[aria-pressed=true] { background: #f0f0ff; box-shadow: inset 4px 0 #5046dc }

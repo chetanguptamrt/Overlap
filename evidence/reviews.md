@@ -29,3 +29,7 @@ Checked the five-step scenario against the reproduction brief and verified the e
 ## 2026-12-25 - Scenario and CLI review
 
 Reviewed fixture isolation, worker failure classification and report contents. Restricted the expected job rejection to MISSING_JOB_FIELD so unrelated worker failures surface as execution errors. Checked exact stored shapes and old-reader responses. Reviewed the demo output for synthetic data only. All 22 checks passed in the clean Docker suite. Hosted artifact behavior remains unverified. [Test log](testing.md)
+
+## 2026-12-25 - External scenarios
+
+The dashboard previously assumed every observation had an HTTP status. Verified separate rendering for rollback readiness and Redis mismatches using a DOM stub. Reviewed the recorded output for synthetic data and confirmed the Redis key and values are excluded. One transient process exit during recording remains unexplained.

@@ -5,9 +5,34 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { expect, test } from 'vitest'
 import { runConfig } from '../src/external.ts'
-import { readConfig } from '../src/config.ts'
+import { readConfig, validateConfig } from '../src/config.ts'
 
 const docker = import.meta.env.MODE === 'docker'
+
+test('rollback keeps saved IDs and detects a breaking post-restart read', async () => {
+  const { reports } = await runConfig('examples/orders/rollback.yml', docker)
+  expect(reports.map(report => report.verdict)).toEqual(['compatible', 'incompatible'])
+  for (const report of reports) {
+    expect(report.steps[2]).toMatchObject({ version: 'v1', status: 'passed', name: 'Rollback to old version' })
+  }
+  expect(reports[1]?.steps[3]?.observation?.observed).toMatchObject({ status: 500 })
+}, 600000)
+
+test.runIf(docker)('checks both worker directions and preserved Redis state without exposing values', async () => {
+  const { reports } = await runConfig('examples/orders/worker.yml', docker)
+  expect(reports.map(report => report.verdict)).toEqual(['compatible', 'incompatible'])
+  expect(reports[0]?.steps).toHaveLength(7)
+  expect(reports[1]?.steps[1]?.observation?.observed).toBe('different')
+  expect(JSON.stringify(reports)).not.toMatch(/dispatch-result|old-sent|new-sent|rejected/)
+}, 600000)
+
+test('rejects Redis checks without a service and new traffic after rollback', () => {
+  const request = { version: 'new', method: 'GET', path: '/', expect: { status: 200 } }
+  const validate = (steps: unknown[]) => validateConfig({ entry: 'server.js', scenarios: [{ name: 'test', steps }] })
+  expect(() => validate([{ redisKey: 'k', equals: 'v' }])).toThrow('redis.worker')
+  expect(() => validate([request, { rollback: true }, request])).toThrow('old-version')
+  expect(() => validate([request, { rollback: true }])).toThrow('old-version')
+})
 
 test('order API shares only the disposable database and masks response values', async () => {
   const { reports } = await runConfig('examples/orders/overlap.config.yml', docker)

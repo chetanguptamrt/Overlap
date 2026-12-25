@@ -80,3 +80,9 @@ Both Ubuntu runs passed npm ci, type checking and the Docker suite. The initial 
 ## 2026-12-25 - Action runtime migration
 
 Checked the three official v6 action manifests for node24. Parsed the workflow with Node and yaml and asserted the three action tags, Node 24 setup, always() upload and compatibility.json path. The assertions and git diff --check passed. Hosted verification is pending.
+
+## 2026-12-25 - Node 24 workflow and BullMQ 6
+
+The initial type check rejected queue.client after the BullMQ 6.9.2 upgrade. Switched to queue.backend.client. All five job tests then failed during startup with the Redis client dependency missing. Added ioredis 6.2.0 and reran `npm.cmd run test:docker -- tests/jobs.test.ts` successfully (5/5). Local type checking and build passed. Vitest listed 24 Docker-mode tests.
+
+[GitHub Actions on 1b76a65](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974) passed installation, type checking, build, Docker suite, compatibility gate and [artifact upload](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974/artifacts/17858937521). The completed job had zero annotations.

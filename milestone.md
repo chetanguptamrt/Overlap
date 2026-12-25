@@ -220,9 +220,8 @@ Milestones 0 through 7 are complete. Release publication remains open. Check off
 **Status** - In Progress
 
 - [x] Verify the local order example and built dashboard.
-- [ ] Record the final expanded walkthrough and verify the updated hosted workflow.
+- [ ] Record the final expanded walkthrough.
+- [x] Verify the updated [hosted workflow](https://github.com/chetanguptamrt/Overlap/actions/runs/51812700974) and confirm the Node 20 warning is resolved.
 - [ ] Complete publication from Milestone 8 once the release hold is lifted.
 
 See the [verification log](evidence/testing.md) for these checks.
-
-- [ ] Confirm the updated v6 actions run without the Node 20 warning in the next hosted workflow.

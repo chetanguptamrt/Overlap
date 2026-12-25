@@ -15,10 +15,10 @@ Open the loopback URL printed after setup. With no local configuration, the dash
 
 ## Check your own Node.js API
 
-While npm publication is pending, use Node.js 24 to run `npm ci` and `npm pack` in the Overlap checkout. In your application root, replace the example path with the resulting archive path and generate a starter configuration.
+With Node.js 24, install [Overlap from npm](https://www.npmjs.com/package/@chetanguptamrt/overlap) in your application root and generate a starter configuration.
 
 ```sh
-npm install -D /path/to/chetanguptamrt-overlap-0.1.0.tgz
+npm install -D @chetanguptamrt/overlap@0.1.0
 npx overlap init
 ```
 

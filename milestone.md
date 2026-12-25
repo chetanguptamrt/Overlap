@@ -257,13 +257,13 @@ See the [verification log](evidence/testing.md) for these checks.
 
 ## Milestone 18 - Distribution
 
-**Status** - In Progress
+**Status** - Completed
 
 - [x] Prepare a local npm archive and draft release notes.
-- [x] Confirm npm organization ownership and [verify the scoped preview](evidence/testing.md). Registry publication remains untested.
+- [x] Confirm npm organization ownership and [verify the scoped preview](evidence/testing.md).
 - [x] Obtain owner approval for merging and publishing v0.1.0.
 - [x] Verify the [GitHub release](https://github.com/chetanguptamrt/Overlap/releases/tag/v0.1.0) after compatibility tests passed.
-- [ ] Verify the published npm package.
+- [x] Verify the [published npm package](https://www.npmjs.com/package/@chetanguptamrt/overlap) in an isolated application.
 
 ## Milestone 19 - Challenge demonstration
 

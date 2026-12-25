@@ -106,3 +106,7 @@ The registry identified the signed-in account as an owner of the chetanguptamrt 
 Type checking and npm audit passed with zero reported vulnerabilities. A targeted tracked-file scan found no matching credentials. The first pack attempt hit a cache permission error. With cache access, npm pack built @chetanguptamrt/overlap@0.1.0-pre.0. The 22 files included the CLI, dashboard, examples, Compose file, README and license.
 
 A fresh temporary Node 24 project installed the archive and reported zero known vulnerabilities. npm warned about deprecated node-abort-controller and blocked the msgpackr-extract install script. Offline npx overlap init detected server.js and offline npx overlap test passed both GET /health assertions. This used the same source twice and did not exercise worker behavior or distinct revisions.
+
+## 2026-12-25 - Public npm release
+
+After browser approval, npm accepted 0.1.0. Initial registry reads returned 404 or a staging placeholder. On retry, latest was 0.1.0 and its SHA-512 integrity matched the local archive. In a fresh Node 24 project, npm install -D @chetanguptamrt/overlap@0.1.0 --prefer-offline --no-fund succeeded with zero known vulnerabilities. npm warned about deprecated node-abort-controller and blocked the msgpackr-extract install script. Offline npx overlap init and npx overlap test passed both health checks against the same source. Separate revisions and worker behavior were outside this smoke test.
